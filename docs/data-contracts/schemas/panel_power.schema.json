@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ems.local/schemas/panel_power.schema.json",
+  "title": "PanelIngestRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ts", "panel_id", "power_w"],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time", "description": "Europe/London input accepted; stored UTC" },
+    "panel_id": { "type": "string", "minLength": 1 },
+    "power_w": { "type": "number", "minimum": 0 },
+    "voltage_v": { "type": "number", "minimum": 0 },
+    "current_a": { "type": "number", "minimum": 0 },
+    "temperature_c": { "type": "number", "minimum": -50, "maximum": 90 }
+  }
+}

@@ -1,0 +1,34 @@
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | node_modules
+  | dist
+  | __pycache__
+)/
+'''
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+respect-gitignore = true
+extend-exclude = ["node_modules", "dist"]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "UP",
+  "B",
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false

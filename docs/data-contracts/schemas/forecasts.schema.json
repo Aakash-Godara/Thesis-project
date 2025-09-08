@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ems.local/schemas/forecasts.schema.json",
+  "title": "ForecastRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ts", "panel_id", "horizon_min", "power_pred_w", "model_name"],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "panel_id": { "type": "string", "minLength": 1 },
+    "horizon_min": { "type": "integer", "minimum": 0 },
+    "power_pred_w": { "type": "number", "minimum": 0 },
+    "model_name": { "type": "string", "minLength": 1 },
+    "model_ver": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: api-gateway
+    static_configs:
+      - targets: ["api-gateway:8000"]
+    metrics_path: /metrics
+
+  - job_name: model-forecast
+    static_configs:
+      - targets: ["model-forecast:8001"]
+    metrics_path: /metrics
+
+  - job_name: model-anomaly
+    static_configs:
+      - targets: ["model-anomaly:8002"]
+    metrics_path: /metrics
+
+  - job_name: model-optimizer
+    static_configs:
+      - targets: ["model-optimizer:8003"]
+    metrics_path: /metrics
+
+  - job_name: co2-engine
+    static_configs:
+      - targets: ["co2-engine:8004"]
+    metrics_path: /metrics

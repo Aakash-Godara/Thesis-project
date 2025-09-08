@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ems.local/schemas/anomalies.schema.json",
+  "title": "AnomalyRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ts", "panel_id", "detector", "score", "is_anomaly"],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "panel_id": { "type": "string", "minLength": 1 },
+    "detector": { "type": "string", "enum": ["zscore", "iforest"] },
+    "score": { "type": "number" },
+    "is_anomaly": { "type": "boolean" },
+    "meta_json": { "type": "object" }
+  }
+}

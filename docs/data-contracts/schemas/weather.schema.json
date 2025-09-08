@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ems.local/schemas/weather.schema.json",
+  "title": "WeatherIngestRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ts", "irradiance_wm2", "temperature_c"],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "irradiance_wm2": { "type": "number", "minimum": -100, "maximum": 1500 },
+    "temperature_c": { "type": "number", "minimum": -50, "maximum": 60 },
+    "wind_speed_ms": { "type": "number", "minimum": 0 },
+    "relative_humidity_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+  }
+}

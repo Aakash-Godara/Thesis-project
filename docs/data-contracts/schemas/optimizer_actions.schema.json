@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ems.local/schemas/optimizer_actions.schema.json",
+  "title": "OptimizerActionRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ts", "action_id", "kind"],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "action_id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "minLength": 1 },
+    "target": { "type": "string" },
+    "magnitude": { "type": "number" },
+    "rationale": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

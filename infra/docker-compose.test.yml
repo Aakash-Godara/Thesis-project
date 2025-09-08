@@ -1,0 +1,36 @@
+version: "3.9"
+
+name: ems-test
+services:
+  timeseries-db:
+    image: timescale/timescaledb:2.14.2-pg15
+    environment:
+      - POSTGRES_DB=${DB_NAME:-ems}
+      - POSTGRES_USER=${DB_USER:-ems_user}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-change_me_local_only}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-ems_user} -d ${DB_NAME:-ems}"]
+      interval: 2s
+      timeout: 2s
+      retries: 40
+
+  api-gateway:
+    build:
+      context: ../apps/api-gateway
+    env_file:
+      - ../.env
+      - ../.env.test
+    environment:
+      - DB_HOST=timeseries-db
+    ports:
+      - "127.0.0.1:${API_GATEWAY_PORT:-8000}:8000"
+    depends_on:
+      timeseries-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health"]
+      interval: 3s
+      timeout: 2s
+      retries: 40

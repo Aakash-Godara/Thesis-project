@@ -1,0 +1,47 @@
+services:
+  timeseries-db:
+    image: timescale/timescaledb-ha:pg14-latest
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=ems
+      - POSTGRES_USER=ems_user
+      - POSTGRES_PASSWORD=change_me_local_only
+      - TZ=Europe/London
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ems_user -d ems"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api-gateway:
+    build:
+      context: ../apps/api-gateway
+    environment:
+      - TZ=Europe/London
+      - DB_HOST=timeseries-db
+      - DB_PORT=5432
+      - DB_NAME=ems
+      - DB_USER=ems_user
+      - DB_PASSWORD=change_me_local_only
+      - CARBON_API_BASE=https://api.carbonintensity.org.uk
+      - CARBON_REGION=GB
+      - CARBON_POLL_MINS=5
+      - CARBON_FALLBACK_G_PER_KWH=200
+    ports:
+      - "127.0.0.1:${API_GATEWAY_PORT:-8000}:8000"
+      - "127.0.0.1:8001:8001"  # Prometheus metrics
+    volumes:
+      - ../data:/app/data:ro
+      - ../scripts:/app/scripts:ro
+    depends_on:
+      - timeseries-db
+
+  ems-dashboard:
+    build:
+      context: ../ems-dashboard
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api-gateway
